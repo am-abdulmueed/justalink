@@ -4,7 +4,7 @@ JustALink is a serverless, zero-database "Link-in-bio". User profiles (name, ava
  
 ![Screenshot1 ](/assets/screenshot1.jpg)
 ![Screenshot 2](/assets/screenshot2.jpg)
-> Try it out at [https://jaival-11.github.io/justalink](https://jaival-11.github.io/justalink?utm_source=readme)
+> Try it out at [https://am-abdulmueed.me/justalink](https://am-abdulmueed.me/justalink?utm_source=readme)
 
 ---
 
@@ -31,9 +31,9 @@ Traditional bio-link services store user profiles in a central database and assi
 
 ## Bug reports and feature suggestions
 
-If you have encounter any bug or have any suggestions that could make this project better feel free to [open an issue](https://github.com/jaival-11/justalink/issues/new). You can also email me:
+If you have encounter any bug or have any suggestions that could make this project better feel free to [open an issue](https://github.com/am-abdulmueed/justalink/issues/new). You can also email me:
 
-[![Email Support](https://img.shields.io/badge/Email-Contact_Me-db4437?style=for-the-badge&labelColor=0d1117&logo=gmail)](mailto:jaival7909@gmail.com)[![Support via Telegram](https://img.shields.io/badge/Telegram-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/theironiccircle)
+[![Email Support](https://img.shields.io/badge/Email-Contact_Me-db4437?style=for-the-badge&labelColor=0d1117&logo=gmail)](mailto:am.abdulmueed5@gmail.com)[![Support via Telegram](https://img.shields.io/badge/Telegram-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/s/pluginstreamofficial)
 
 ---
 
@@ -41,11 +41,9 @@ If you have encounter any bug or have any suggestions that could make this proje
 
 ~I know I have locked some features~. I have kept all features unlocked, without any restrictions. If you like this project or like any of my other works, please consider supporting me. Supporting really helps motivate me to keep creating, maintaining, and improving open-source projects like this. You can support me by starring  my repository on Github, following me on X or Github, or joining my Telegram channel. You can also support me by sharing my work with your friends. Starring the repo or following me doesn't cost you anything but for me it really makes the difference. Every bit of support truly means a lot to me! Thank you. Hope you like my work.
 
-[![Star Repo](https://img.shields.io/badge/Star%20my%20repo-FFE100?style=for-the-badge)](https://github.com/jaival-11/justalink)
-[![Follow on Github](https://img.shields.io/badge/Follow%20on%20Github-000000?style=for-the-badge&logo=Github)](https://github.com/jaival-11)
-[![Join on Telegram](https://img.shields.io/badge/Join-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/theironiccircle)
-[![Follow on X](https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=X)](https://x.com/techironic11)
-
+[![Star Repo](https://img.shields.io/badge/Star%20my%20repo-FFE100?style=for-the-badge)](https://github.com/am-abdulmueed/justalink)
+[![Follow on Github](https://img.shields.io/badge/Follow%20on%20Github-000000?style=for-the-badge&logo=Github)](https://github.com/am-abdulmueed)
+[![Join on Telegram](https://img.shields.io/badge/Join-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/s/pluginstreamofficial)
 ---
 
 ## Tech Stack
@@ -97,13 +95,11 @@ Contributions are welcome! Whether it's fixing a UI bug, optimizing the URL comp
 ---
 ## License & Credits
 
-This project is inspired from [Onelink](https://github.com/fayazara/onelink) by [fayazara](https://github.com/fayazara)
-
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 <div align="center"> 
-<b>Built with ❤️ by <a href="https://github.com/jaival-11">Jaival</a></b>
+<b>Built with ❤️ by <a href="https://github.com/am-abdulmueed">Abdul Mueed</a></b>
 </div>
 
-[![GitGem](https://gitgem.org/api/badge/github/jaival-11/justalink.svg)](https://gitgem.org/github/jaival-11/justalink)
+[![GitGem](https://gitgem.org/api/badge/github/am-abdulmueed/justalink.svg)](https://gitgem.org/github/am-abdulmueed/justalink)

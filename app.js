@@ -1,4 +1,4 @@
-// © 2026 Jaival Patel
+// © 2026 Abdul Mueed
 
 (function () {
   'use strict';
@@ -441,7 +441,7 @@
             <input 
               type="text" 
               id="input-restore-url" 
-              placeholder="https://jaival-11.github.io/justalink/#data=..." 
+              placeholder="https://am-abdulmueed.github.io/justalink/#data=..." 
               class="w-full builder-input border rounded-lg px-3 py-2 text-xs font-mono focus:outline-none"
             />
             <div id="restore-error" class="hidden mt-2.5 p-2.5 rounded border restore-error-box text-xs font-semibold flex items-center gap-2">
@@ -682,7 +682,7 @@
       } else {
         if (statusDiv) {
           statusDiv.className = 'p-3 rounded-lg border text-xs font-mono verify-status-box verify-status-error';
-          statusDiv.textContent = `Star not found for user "${username}".\nPlease make sure you have starred jaival-11/justalink on GitHub and try again.`;
+          statusDiv.textContent = `Star not found for user "${username}".\nPlease make sure you have starred am-abdulmueed/justalink on GitHub and try again.`;
         }
       }
     } catch (err) {
@@ -792,9 +792,9 @@
       const buttonsContainer = document.getElementById('star-follow-modal-buttons');
 
       if (userStatus && userStatus.hasStarred && !userStatus.isFollowing) {
-        if (titleEl) titleEl.innerHTML = '<span>Follow @jaival-11 to Unlock Additional customisation</span>';
-        if (descEl) descEl.textContent = 'You have starred the repo! Now follow @jaival-11 on GitHub to additional customisation.';
-        if (step1LabelEl) step1LabelEl.innerHTML = '1. Follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code> on GitHub:';
+        if (titleEl) titleEl.innerHTML = '<span>Follow @am-abdulmueed to Unlock Additional customisation</span>';
+        if (descEl) descEl.textContent = 'You have starred the repo! Now follow @am-abdulmueed on GitHub to additional customisation.';
+        if (step1LabelEl) step1LabelEl.innerHTML = '1. Follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code> on GitHub:';
         if (starBtn) starBtn.classList.add('hidden');
         if (followBtn) followBtn.classList.remove('hidden');
         if (buttonsContainer) {
@@ -803,8 +803,8 @@
         }
       } else if (userStatus && !userStatus.hasStarred && userStatus.isFollowing) {
         if (titleEl) titleEl.innerHTML = '<span>Star Repo to Unlock Additional customisation</span>';
-        if (descEl) descEl.textContent = 'You are following @jaival-11! Now star jaival-11/justalink on GitHub to unlock additional customisation.';
-        if (step1LabelEl) step1LabelEl.innerHTML = '1. Star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code> on GitHub:';
+        if (descEl) descEl.textContent = 'You are following @am-abdulmueed! Now star am-abdulmueed/justalink on GitHub to unlock additional customisation.';
+        if (step1LabelEl) step1LabelEl.innerHTML = '1. Star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code> on GitHub:';
         if (starBtn) starBtn.classList.remove('hidden');
         if (followBtn) followBtn.classList.add('hidden');
         if (buttonsContainer) {
@@ -813,8 +813,8 @@
         }
       } else if (isSubcardUnlocked && (!userStatus || (!userStatus.hasStarred && !userStatus.isFollowing))) {
         if (titleEl) titleEl.innerHTML = '<span>Also Follow to Unlock Additional customisation</span>';
-        if (descEl) descEl.textContent = 'Also follow @jaival-11 on GitHub to unlock additional customisation.';
-        if (step1LabelEl) step1LabelEl.innerHTML = '1. Also follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code> on GitHub:';
+        if (descEl) descEl.textContent = 'Also follow @am-abdulmueed on GitHub to unlock additional customisation.';
+        if (step1LabelEl) step1LabelEl.innerHTML = '1. Also follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code> on GitHub:';
         if (starBtn) starBtn.classList.add('hidden');
         if (followBtn) followBtn.classList.remove('hidden');
         if (buttonsContainer) {
@@ -823,8 +823,8 @@
         }
       } else {
         if (titleEl) titleEl.innerHTML = '<span>Star & Follow to Unlock Additional customisation</span>';
-        if (descEl) descEl.textContent = 'Follow @jaival-11 and star the repository on GitHub to unlock additional customisation.';
-        if (step1LabelEl) step1LabelEl.innerHTML = '1. Star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code> & Follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code>:';
+        if (descEl) descEl.textContent = 'Follow @am-abdulmueed and star the repository on GitHub to unlock additional customisation.';
+        if (step1LabelEl) step1LabelEl.innerHTML = '1. Star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code> & Follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code>:';
         if (starBtn) starBtn.classList.remove('hidden');
         if (followBtn) followBtn.classList.remove('hidden');
         if (buttonsContainer) {
@@ -912,7 +912,7 @@
 
         if (statusDiv) {
           statusDiv.className = 'p-3 rounded-lg border text-xs font-mono verify-status-box verify-status-success';
-          statusDiv.textContent = `Verified! You starred jaival-11/justalink AND followed @jaival-11.\nAdditional customisation features unlocked for user "${cleanUser}".`;
+          statusDiv.textContent = `Verified! You starred am-abdulmueed/justalink AND followed @am-abdulmueed.\nAdditional customisation features unlocked for user "${cleanUser}".`;
         }
 
         showToast('Additional customisation features unlocked!', 'check');
@@ -954,12 +954,12 @@
         if (statusDiv) {
           statusDiv.className = 'p-3 rounded-lg border text-xs font-mono verify-status-box verify-status-warning';
           if (result.hasStarred && !result.isFollowing) {
-            statusDiv.textContent = `Star verified! Footer customisation features unlocked for "${username}".\nPlease also follow @jaival-11 on GitHub to unlock additional customisation.`;
-            showToast('Footer customisations unlocked! Follow @jaival-11 to additional customisation.', 'info');
+            statusDiv.textContent = `Star verified! Footer customisation features unlocked for "${username}".\nPlease also follow @am-abdulmueed on GitHub to unlock additional customisation.`;
+            showToast('Footer customisations unlocked! Follow @am-abdulmueed to additional customisation.', 'info');
           } else if (!result.hasStarred && result.isFollowing) {
-            statusDiv.textContent = `Follow detected, but star is required1.\nPlease star jaival-11/justalink on GitHub.`;
+            statusDiv.textContent = `Follow detected, but star is required1.\nPlease star am-abdulmueed/justalink on GitHub.`;
           } else {
-            statusDiv.textContent = `Verification incomplete for user "${username}". Please star jaival-11/justalink and follow @jaival-11.`;
+            statusDiv.textContent = `Verification incomplete for user "${username}". Please star am-abdulmueed/justalink and follow @am-abdulmueed.`;
           }
         }
       }
@@ -1209,15 +1209,15 @@
 
             if (checkResult.hasStarred && !checkResult.isFollowing) {
               titleStr = '👤 Follow Required for Sub-Card 2';
-              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link). You have starred the repository, but you need to follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code> on GitHub to keep these features.`;
+              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link). You have starred the repository, but you need to follow <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code> on GitHub to keep these features.`;
               btnText = 'Follow & Verify';
             } else if (!checkResult.hasStarred && checkResult.isFollowing) {
               titleStr = '⭐ Star Required for Sub-Card 2';
-              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link). You are following @jaival-11, but you need to star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code> on GitHub to keep these features.`;
+              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link). You are following @am-abdulmueed, but you need to star <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code> on GitHub to keep these features.`;
               btnText = 'Star Repo & Verify';
             } else {
               titleStr = '⭐👤 Star & Follow Required for Sub-Card 2';
-              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link), but your saved GitHub username (<code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">${savedUser}</code>) has not starred the repo and followed @jaival-11 yet.<br><br>Please star and follow to keep these features, or continue without them.`;
+              msgStr = `The restored profile contains Customization Sub-Card 2 features (banner image / custom footer link), but your saved GitHub username (<code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">${savedUser}</code>) has not starred the repo and followed @am-abdulmueed yet.<br><br>Please star and follow to keep these features, or continue without them.`;
               btnText = 'Star & Follow to Verify';
             }
 
@@ -2247,7 +2247,7 @@
     } else {
       const activeFooterUrl = isSubcard2Unlocked ? (appState.footerUrl || '') : '';
       const customUrl = (activeFooterUrl && activeFooterUrl.trim()) ? sanitizeUrl(activeFooterUrl) : null;
-      watermarkLink.href = customUrl || 'https://jaival-11.github.io/justalink/?utm_source=footer';
+      watermarkLink.href = customUrl || 'https://am-abdulmueed.github.io/justalink/?utm_source=footer';
       watermarkLink.target = '_blank';
       watermarkLink.rel = 'noopener noreferrer';
       watermarkLink.setAttribute('title', customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page');
@@ -2435,7 +2435,7 @@
       viewWatermarkLink.onclick = (e) => { e.preventDefault(); };
     } else {
       const customUrl = (data.footerUrl && String(data.footerUrl).trim()) ? sanitizeUrl(data.footerUrl) : null;
-      viewWatermarkLink.href = customUrl || 'https://jaival-11.github.io/justalink/?utm_source=footer';
+      viewWatermarkLink.href = customUrl || 'https://am-abdulmueed.github.io/justalink/?utm_source=footer';
       viewWatermarkLink.target = '_blank';
       viewWatermarkLink.rel = 'noopener noreferrer';
       viewWatermarkLink.setAttribute('title', customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page');
@@ -3123,7 +3123,7 @@
   }
 
   // --- GitHub Verification Logic ---
-  const GITHUB_TARGET_OWNER = 'jaival-11';
+  const GITHUB_TARGET_OWNER = 'am-abdulmueed';
   const GITHUB_TARGET_REPO = 'justalink';
 
   const GITHUB_HEADERS = {
@@ -3323,7 +3323,7 @@
             renderSubCardPanel2();
             updatePreview();
             updateShareUrl();
-            showToast('Verification incomplete: Follow @jaival-11 required to access all features.', 'warning');
+            showToast('Verification incomplete: Follow @am-abdulmueed required to access all features.', 'warning');
           } else {
             isSubcardUnlocked = false;
             localStorage.setItem('justalink_subcard_unlocked', 'false');
@@ -3350,11 +3350,11 @@
           const unfollowed = !result.isFollowing;
           let actionUndidStr = '';
           if (unstarred && unfollowed) {
-            actionUndidStr = 'unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code> and unfollowed <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code>';
+            actionUndidStr = 'unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code> and unfollowed <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code>';
           } else if (unstarred) {
-            actionUndidStr = 'unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code>';
+            actionUndidStr = 'unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code>';
           } else if (unfollowed) {
-            actionUndidStr = 'unfollowed <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@jaival-11</code>';
+            actionUndidStr = 'unfollowed <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">@am-abdulmueed</code>';
           }
 
           openAutoCheckFailedModal({
@@ -3416,7 +3416,7 @@
           clearSavedFailedAttempt();
           openAutoCheckFailedModal({
             title: '⚠️ Verification Status Changed',
-            message: `You have unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">jaival-11/justalink</code> on GitHub.<br><br>Customization Sub-Card 1 features are now locked.`,
+            message: `You have unstarred the repository <code class="modal-code font-mono font-semibold px-1.5 py-0.5 rounded">am-abdulmueed/justalink</code> on GitHub.<br><br>Customization Sub-Card 1 features are now locked.`,
             verifyBtnText: 'Verify again',
             continueBtnText: 'Continue without those features',
             onVerifyAgain: () => {
@@ -3487,7 +3487,7 @@
   }
 
   /**
-   * Check if a user has starred jaival-11/justalink
+   * Check if a user has starred am-abdulmueed/justalink
    * Uses unauthenticated endpoint: GET https://api.github.com/users/{username}/starred
    * 
    * @param {string} username - GitHub username
@@ -3551,12 +3551,12 @@
   }
 
   /**
-   * Check if a user follows jaival-11
-   * Uses unauthenticated endpoint: GET https://api.github.com/users/{username}/following/jaival-11
+   * Check if a user follows am-abdulmueed
+   * Uses unauthenticated endpoint: GET https://api.github.com/users/{username}/following/am-abdulmueed
    * Returns 204 if following, 404 if not following
    * 
    * @param {string} username - GitHub username
-   * @returns {Promise<boolean>} True if user follows jaival-11, false otherwise
+   * @returns {Promise<boolean>} True if user follows am-abdulmueed, false otherwise
    */
   async function checkIfUserFollows(username) {
     if (!ENABLE_VERIFICATION_SYSTEM) return true;
@@ -3607,7 +3607,7 @@
       if (userCheck.status === 404) {
         throw new Error(`Cannot find GitHub user "${cleanUsername}". Please check the username.`);
       }
-      return false; // User exists, but does not follow jaival-11
+      return false; // User exists, but does not follow am-abdulmueed
     }
 
     if (!response.ok) {
@@ -3619,7 +3619,7 @@
   }
 
   /**
-   * Check if user has starred jaival-11/justalink AND follows jaival-11
+   * Check if user has starred am-abdulmueed/justalink AND follows am-abdulmueed
    * 
    * @param {string} username - GitHub username
    * @returns {Promise<{ hasStarred: boolean, isFollowing: boolean, hasDoneBoth: boolean }>}
