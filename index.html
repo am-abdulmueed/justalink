@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JustALink - The URL is all</title>
-  <meta name="description" content="Create elegant, link-in-bio pages powered purely by URL fragments." />
+  <meta name="description" content="Create elegant, link-in-bio pages and share them with a clean username link." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -146,6 +146,39 @@
 
             <div class="builder-card-body-wrapper">
               <div class="builder-card-body-inner mt-3.5 pt-3.5 border-t border-zinc-700/40 space-y-4">
+                <!-- GitHub Account — claims and locks the public ?username link -->
+                <div id="gh-account" class="gh-account">
+                  <div id="gh-signed-out" class="gh-signed-out">
+                    <div class="gh-account-text">
+                      <span class="material-symbols-rounded text-brand-500">verified_user</span>
+                      <div>
+                        <p class="text-sm font-bold">Claim your link</p>
+                        <p class="text-xs builder-subtext">
+                          Sign in with GitHub to get <span class="font-mono">?username=you</span> and lock your handle.
+                        </p>
+                      </div>
+                    </div>
+                    <button id="btn-gh-signin" type="button" class="gh-signin-btn">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                      <span>Sign in with GitHub</span>
+                    </button>
+                  </div>
+                  <div id="gh-signed-in" class="gh-signed-in hidden">
+                    <img id="gh-avatar" src="" alt="GitHub avatar" class="gh-avatar" />
+                    <div class="gh-signed-info">
+                      <p class="text-[11px] builder-subtext uppercase tracking-wider font-semibold">Your locked link</p>
+                      <p class="gh-username">
+                        <span class="material-symbols-rounded">lock</span>
+                        <span id="gh-login">@username</span>
+                      </p>
+                      <p id="gh-link-preview" class="gh-link-preview"></p>
+                    </div>
+                    <button id="btn-gh-signout" type="button" class="builder-muted-btn text-[11px] font-bold px-3 py-1.5 rounded-full border transition-colors cursor-pointer shrink-0">
+                      Sign out
+                    </button>
+                  </div>
+                </div>
+
                 <!-- Name Input -->
                 <div>
                   <label for="input-name" class="block text-xs font-semibold builder-subtext uppercase tracking-wider mb-1.5">
@@ -353,8 +386,8 @@
 
             <div class="builder-card-body-wrapper">
               <div class="builder-card-body-inner mt-3.5 pt-3.5 border-t border-zinc-700/40">
-                <p class="text-xs builder-subtext mb-3.5">
-                  Copy this link to share it on social media. Your data is compressed and encoded in the URL. You can also use this same URL to restore your profile anytime using the Restore button at the top. The URL will be very long so it is highly recommended to use a link shortner 
+                <p id="share-help" class="text-xs builder-subtext mb-3.5">
+                  Sign in with GitHub and claim your username to unlock your short link.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-2.5">
@@ -362,6 +395,7 @@
                     type="text" 
                     id="output-share-url" 
                     readonly 
+                    placeholder="https://am-abdulmueed.me/justalink/?username=" 
                     class="flex-grow builder-input border rounded-xl px-3.5 py-2.5 text-xs font-mono text-brand-500 select-all focus:outline-none" 
                     value=""
                   />
@@ -383,6 +417,15 @@
                     <span>Launch Card</span>
                     <span class="material-symbols-rounded text-sm">open_in_new</span>
                   </a>
+                </div>
+
+                <!-- Publish row (visible when signed in) -->
+                <div id="publish-row" class="mt-3.5 hidden">
+                  <button id="btn-publish" type="button" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-4 py-2.5 rounded-full transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-rounded text-sm">cloud_upload</span>
+                    <span id="publish-btn-text">Publish to my link</span>
+                  </button>
+                  <p id="publish-status" class="text-[11px] builder-subtext mt-2 text-center"></p>
                 </div>
               </div>
             </div>
@@ -554,12 +597,12 @@
 
       <div>
         <label for="input-restore-url" class="block text-xs font-semibold builder-subtext uppercase tracking-wider mb-1.5">
-          JustALink URL or Hash
+          JustALink Profile Link
         </label>
         <input 
           type="text" 
           id="input-restore-url" 
-          placeholder="https://am-abdulmueed.github.io/justalink/#data=..." 
+          placeholder="https://am-abdulmueed.me/justalink/?username=yourname" 
           class="w-full builder-input border rounded-lg px-3 py-2 text-xs font-mono focus:outline-none"
         />
         <div id="restore-error" class="hidden mt-2.5 p-2.5 rounded border restore-error-box text-xs font-semibold flex items-center gap-2">
@@ -928,6 +971,43 @@
       <div class="flex items-center justify-end pt-2 border-t modal-divider">
         <button id="btn-continue-support-dev" type="button" class="bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-5 py-2 rounded transition-colors cursor-pointer">
           Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Sign-In Modal (device flow) -->
+  <div id="gh-signin-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" style="background-color: rgba(0, 0, 0, 0.85);">
+    <div class="builder-card border rounded-xl max-w-md w-full p-6 space-y-4 relative">
+      <div class="flex items-center justify-between border-b pb-3 modal-divider">
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <span class="material-symbols-rounded text-brand-500">badge</span>
+          <span>Sign in with GitHub</span>
+        </h3>
+        <button id="btn-close-gh-modal" type="button" class="builder-subtext hover:text-current p-1 rounded transition-colors cursor-pointer" aria-label="Close dialog">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-sm builder-subtext">
+          1. Copy this code and enter it on GitHub to authorize JustALink:
+        </p>
+        <div class="gh-code-box"><span id="gh-user-code">--------</span></div>
+        <a id="gh-verify-link" href="https://github.com/login/device" target="_blank" rel="noopener noreferrer" class="gh-verify-btn">
+          <span>Open GitHub &amp; enter code</span>
+          <span class="material-symbols-rounded text-sm">open_in_new</span>
+        </a>
+        <p id="gh-modal-status" class="text-xs builder-subtext flex items-center gap-2">
+          <span class="gh-spinner"></span>
+          <span>Waiting for authorization…</span>
+        </p>
+        <div id="gh-modal-error" class="hidden p-2.5 rounded border restore-error-box text-xs font-semibold"></div>
+      </div>
+
+      <div class="flex items-center justify-end pt-2 border-t modal-divider">
+        <button id="btn-cancel-gh-modal" type="button" class="builder-muted-btn text-xs font-bold px-4 py-2 rounded border transition-colors cursor-pointer">
+          Cancel
         </button>
       </div>
     </div>

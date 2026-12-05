@@ -725,3 +725,137 @@ body.builder-light .unlock-verifying-badge {
   background-color: hsl(35, 80%, 90%);
   border-color: hsl(35, 70%, 75%);
 }
+
+/* GitHub Account (claim & lock the ?username link) */
+.gh-account {
+  border-radius: 0.9rem;
+  border-width: 1px;
+  padding: 0.85rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+body.builder-dark .gh-account {
+  background-color: hsl(20, 5%, 10%);
+  border-color: hsl(20, 5%, 18%);
+}
+body.builder-light .gh-account {
+  background-color: hsl(30, 20%, 96%);
+  border-color: hsl(25, 15%, 88%);
+}
+
+.gh-signed-out,
+.gh-signed-in {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.gh-account-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.gh-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+body.builder-dark .gh-signin-btn {
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #f8fafc;
+}
+body.builder-dark .gh-signin-btn:hover { background-color: #ffffff; }
+body.builder-light .gh-signin-btn {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #0f172a;
+}
+body.builder-light .gh-signin-btn:hover { background-color: #000000; }
+
+.gh-signed-in { justify-content: flex-start; }
+.gh-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.gh-signed-info { flex-grow: 1; min-width: 0; }
+.gh-username {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 0.1rem;
+}
+.gh-username .material-symbols-rounded { font-size: 1rem; opacity: 0.7; }
+.gh-link-preview {
+  font-size: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+  word-break: break-all;
+}
+
+/* Sign-in modal */
+.gh-code-box {
+  display: flex;
+  justify-content: center;
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px dashed;
+}
+body.builder-dark .gh-code-box {
+  border-color: hsla(25, 75%, 65%, 0.5);
+  background-color: hsla(25, 75%, 65%, 0.08);
+}
+body.builder-light .gh-code-box {
+  border-color: hsla(25, 75%, 60%, 0.5);
+  background-color: var(--accent-light);
+}
+.gh-code-box span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+body.builder-dark .gh-code-box span { color: var(--accent); }
+body.builder-light .gh-code-box span { color: hsl(25, 75%, 40%); }
+
+.gh-verify-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 9999px;
+  background-color: var(--accent, #d4845a);
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+.gh-verify-btn:hover { opacity: 0.9; }
+
+.gh-spinner {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: gh-spin 0.8s linear infinite;
+  opacity: 0.7;
+}
+@keyframes gh-spin { to { transform: rotate(360deg); } }

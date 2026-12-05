@@ -203,6 +203,7 @@
   const btnCopyUrl = document.getElementById('btn-copy-url');
   const copyBtnText = document.getElementById('copy-btn-text');
   const btnOpenPreview = document.getElementById('btn-open-preview');
+  const shareHelp = document.getElementById('share-help');
 
   // Preview elements (Builder mode)
   const previewFrame = document.getElementById('preview-card-frame');
@@ -233,6 +234,33 @@
   const viewMessage = document.getElementById('view-message');
   const viewLinksList = document.getElementById('view-links-list');
   const viewWatermarkLink = document.getElementById('view-watermark-link');
+
+  // GitHub account elements (claim & lock the ?username link)
+  const ghSignedOut = document.getElementById('gh-signed-out');
+  const ghSignedIn = document.getElementById('gh-signed-in');
+  const ghAvatar = document.getElementById('gh-avatar');
+  const ghLoginEl = document.getElementById('gh-login');
+  const ghLinkPreview = document.getElementById('gh-link-preview');
+  const btnGhSignin = document.getElementById('btn-gh-signin');
+  const btnGhSignout = document.getElementById('btn-gh-signout');
+  const ghSigninModal = document.getElementById('gh-signin-modal');
+  const btnCloseGhModal = document.getElementById('btn-close-gh-modal');
+  const btnCancelGhModal = document.getElementById('btn-cancel-gh-modal');
+  const ghUserCode = document.getElementById('gh-user-code');
+  const ghVerifyLink = document.getElementById('gh-verify-link');
+  const ghModalStatus = document.getElementById('gh-modal-status');
+  const ghModalError = document.getElementById('gh-modal-error');
+  const publishRow = document.getElementById('publish-row');
+  const btnPublish = document.getElementById('btn-publish');
+  const publishBtnText = document.getElementById('publish-btn-text');
+  const publishStatus = document.getElementById('publish-status');
+
+  // --- JustALink accounts (GitHub sign-in + published profile) ---
+  const JUSTALINK_PROXY = 'https://justalink-auth.vercel.app/api';
+  const JUSTALINK_SITE = 'https://am-abdulmueed.me/justalink/';
+  let ghToken = '';
+  let ghLogin = '';
+  let ghPollAbort = null;
 
   // Helper for Simple Icons slug formatting
   function getSimpleIconSlug(rawInput) {
@@ -306,70 +334,6 @@
     }
   }
 
-  // --- Utilities: Base64 UTF-8 Encoding & Decoding ---
-  function encodeData(dataObj) {
-    try {
-      const payload = Object.assign({ tag: 'v1.0' }, dataObj);
-      if (!ENABLE_VERIFICATION_SYSTEM) {
-        delete payload.githubUsername;
-        delete payload.githubUser;
-        delete payload.unlockedBy;
-      } else if (!payload.githubUsername) {
-        const storedUser = localStorage.getItem('justalink_github_username');
-        if (storedUser) {
-          payload.githubUsername = storedUser;
-        }
-      }
-
-      if (!isSubcardUnlocked) {
-        delete payload.customFooter;
-        delete payload.disableFooter;
-        delete payload.disableFooterLink;
-        delete payload.footerDisabled;
-        delete payload.footerLinkDisabled;
-      }
-
-      if (!isSubcard2Unlocked) {
-        delete payload.banner;
-        delete payload.bannerImage;
-        delete payload.footerUrl;
-        delete payload.customFooterUrl;
-      }
-
-      const jsonStr = JSON.stringify(payload);
-      const bytes = new TextEncoder().encode(jsonStr);
-      let binString = '';
-      for (let i = 0; i < bytes.length; i++) {
-        binString += String.fromCharCode(bytes[i]);
-      }
-      return btoa(binString);
-    } catch (err) {
-      console.error('Encoding error:', err);
-      return '';
-    }
-  }
-
-  function decodeData(base64Str) {
-    try {
-      const binString = atob(base64Str);
-      const bytes = Uint8Array.from(binString, c => c.charCodeAt(0));
-      const jsonStr = new TextDecoder().decode(bytes);
-      const parsed = JSON.parse(jsonStr);
-      if (parsed && typeof parsed === 'object') {
-        if (!parsed.tag) {
-          parsed.tag = 'v1.0';
-        }
-        if (!parsed.githubUsername && (parsed.githubUser || parsed.unlockedBy)) {
-          parsed.githubUsername = parsed.githubUser || parsed.unlockedBy;
-        }
-      }
-      return parsed;
-    } catch (err) {
-      console.error('Decoding error:', err);
-      return null;
-    }
-  }
-
   // --- Markdown Parser (Supports bold, italics, underline, strikethrough, code, links) ---
   function parseMarkdown(text, allowLinks = true) {
     if (!text) return '';
@@ -436,12 +400,12 @@
 
           <div>
             <label for="input-restore-url" class="block text-xs font-semibold builder-subtext uppercase tracking-wider mb-1.5">
-              JustALink URL or Hash
+              JustALink Profile Link
             </label>
             <input 
               type="text" 
               id="input-restore-url" 
-              placeholder="https://am-abdulmueed.github.io/justalink/#data=..." 
+              placeholder="https://am-abdulmueed.me/justalink/?username=yourname" 
               class="w-full builder-input border rounded-lg px-3 py-2 text-xs font-mono focus:outline-none"
             />
             <div id="restore-error" class="hidden mt-2.5 p-2.5 rounded border restore-error-box text-xs font-semibold flex items-center gap-2">
@@ -1086,38 +1050,37 @@
 
   async function processRestoreInput(inputUrl) {
     if (!inputUrl || !inputUrl.trim()) {
-      return { success: false, error: 'Please enter a URL or hash payload.' };
+      return { success: false, error: 'Please enter your JustALink profile link.' };
     }
 
-    let rawStr = inputUrl.trim();
+    // Only the static ?username= link is supported — hash payloads are gone.
+    const rawStr = inputUrl.trim();
+    let restoreLogin = '';
+    try {
+      restoreLogin = new URL(rawStr).searchParams.get('username') || '';
+    } catch (e) {
+      restoreLogin = rawStr.replace(/^@/, '');
+    }
 
-    if (rawStr.startsWith('http://') || rawStr.startsWith('https://')) {
-      try {
-        const parsedUrl = new URL(rawStr);
-        if (!parsedUrl.hash || (!parsedUrl.hash.includes('data=') && !parsedUrl.search.includes('data='))) {
-          return { success: false, error: 'URL does not contain JustALink profile data (#data=...).' };
-        }
-      } catch (e) {
-        return { success: false, error: 'Invalid URL format.' };
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(restoreLogin)) {
+      return { success: false, error: 'Enter a JustALink profile link ending in ?username=yourname.' };
+    }
+
+    let decoded = null;
+    try {
+      const r = await fetch(`${JUSTALINK_PROXY}/profile?user=${encodeURIComponent(restoreLogin)}`);
+      if (r.status === 200) {
+        const j = await r.json();
+        decoded = j && j.data ? j.data : null;
       }
+    } catch (e) {
+      /* network error — decoded stays null and the error below is shown */
     }
 
-    let base64Str = '';
-    if (rawStr.includes('#data=')) {
-      base64Str = rawStr.split('#data=')[1];
-    } else if (rawStr.includes('data=')) {
-      base64Str = rawStr.split('data=')[1];
-    } else if (rawStr.startsWith('#')) {
-      base64Str = rawStr.substring(1);
-    } else {
-      base64Str = rawStr;
+    if (!decoded) {
+      return { success: false, error: `No published profile found for @${restoreLogin}.` };
     }
 
-    if (base64Str.includes('&')) {
-      base64Str = base64Str.split('&')[0];
-    }
-
-    const decoded = decodeData(base64Str);
     if (decoded && typeof decoded === 'object') {
       const bannerVal = decoded.banner || decoded.bannerImage || '';
       const footerUrlVal = decoded.footerUrl || decoded.customFooterUrl || '';
@@ -2274,13 +2237,229 @@
     }
   }
 
+  // --- GitHub sign-in (Device Flow) & published profile ---
+  // The short link is derived from the account login and can only be written by
+  // that same account, so a handle can never be claimed by someone else.
+  function shortLinkFor(login) {
+    return `${JUSTALINK_SITE}?username=${encodeURIComponent(login)}`;
+  }
+
+  function ghPost(path, body) {
+    return fetch(`${JUSTALINK_PROXY}/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    }).then((r) => r.json().catch(() => null));
+  }
+
+  async function ghApi(token, path, init) {
+    const r = await fetch(`https://api.github.com${path}`, {
+      ...(init || {}),
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+    });
+    const body = r.status === 204 ? null : await r.json().catch(() => null);
+    return { status: r.status, body };
+  }
+
+  function renderGhAccount() {
+    const signedIn = !!ghLogin;
+    if (ghSignedOut) ghSignedOut.classList.toggle('hidden', signedIn);
+    if (ghSignedIn) ghSignedIn.classList.toggle('hidden', !signedIn);
+    if (signedIn) {
+      if (ghAvatar) ghAvatar.src = `https://github.com/${ghLogin}.png?size=80`;
+      if (ghLoginEl) ghLoginEl.textContent = `@${ghLogin}`;
+      if (ghLinkPreview) ghLinkPreview.textContent = shortLinkFor(ghLogin);
+    }
+    if (publishRow) publishRow.classList.toggle('hidden', !signedIn);
+  }
+
+  function setGhToken(token, login) {
+    ghToken = token || '';
+    ghLogin = login || '';
+    if (token) {
+      localStorage.setItem('justalink_gh_token', token);
+      localStorage.setItem('justalink_gh_login', ghLogin);
+    } else {
+      localStorage.removeItem('justalink_gh_token');
+      localStorage.removeItem('justalink_gh_login');
+      if (publishStatus) publishStatus.textContent = '';
+    }
+    renderGhAccount();
+    updateShareUrl();
+  }
+
+  function openGhModal() {
+    if (ghModalError) {
+      ghModalError.textContent = '';
+      ghModalError.classList.add('hidden');
+    }
+    if (ghModalStatus) ghModalStatus.classList.remove('hidden');
+    if (ghUserCode) ghUserCode.textContent = '--------';
+    if (ghVerifyLink) ghVerifyLink.href = 'https://github.com/login/device';
+    if (ghSigninModal) ghSigninModal.classList.remove('hidden');
+  }
+
+  function closeGhModal() {
+    if (ghSigninModal) ghSigninModal.classList.add('hidden');
+    if (ghPollAbort) {
+      ghPollAbort.cancelled = true;
+      ghPollAbort = null;
+    }
+  }
+
+  function ghModalFail(message) {
+    if (ghModalStatus) ghModalStatus.classList.add('hidden');
+    if (ghModalError) {
+      ghModalError.textContent = message;
+      ghModalError.classList.remove('hidden');
+    }
+  }
+
+  async function waitForGhToken(code) {
+    let interval = Math.max(5, Number(code.interval) || 5) * 1000;
+    const until = Date.now() + (Number(code.expires_in) || 900) * 1000;
+    while (Date.now() < until) {
+      await new Promise((r) => setTimeout(r, interval));
+      if (!ghPollAbort || ghPollAbort.cancelled) throw new Error('cancel');
+      const j = await ghPost('token', { device_code: code.device_code });
+      if (!j) continue;
+      if (j.access_token) return j.access_token;
+      if (j.error === 'slow_down') interval += 5000;
+      else if (j.error === 'access_denied') throw new Error('denied');
+      else if (j.error === 'expired_token') throw new Error('expired');
+      else if (j.error !== 'authorization_pending') throw new Error('auth');
+    }
+    throw new Error('expired');
+  }
+
+  async function startGhSignIn() {
+    ghPollAbort = { cancelled: false };
+    openGhModal();
+    let code;
+    try {
+      code = await ghPost('code', {});
+    } catch {
+      ghModalFail('Could not reach the sign-in service. Please try again.');
+      return;
+    }
+    if (!code || !code.device_code || !code.user_code) {
+      ghModalFail('Sign-in is unavailable right now. Please try again later.');
+      return;
+    }
+    if (ghUserCode) ghUserCode.textContent = code.user_code;
+    if (ghVerifyLink) ghVerifyLink.href = code.verification_uri || 'https://github.com/login/device';
+
+    try {
+      const token = await waitForGhToken(code);
+      const who = await ghApi(token, '/user');
+      if (who.status !== 200 || !who.body || !who.body.login) throw new Error('auth');
+      closeGhModal();
+      setGhToken(token, who.body.login);
+      showToast(`Signed in as @${who.body.login}`, 'check');
+      await loadMyPublishedProfile();
+    } catch (err) {
+      const reason = err && err.message;
+      if (reason === 'cancel') return;
+      if (reason === 'denied') ghModalFail('Authorization was denied on GitHub.');
+      else if (reason === 'expired') ghModalFail('The code expired. Please try again.');
+      else ghModalFail('Could not sign in to GitHub. Please try again.');
+    }
+  }
+
+  function signOutGh() {
+    setGhToken('', '');
+    showToast('Signed out of GitHub', 'info');
+  }
+
+  async function loadMyPublishedProfile() {
+    if (!ghLogin) return;
+    try {
+      const r = await fetch(`${JUSTALINK_PROXY}/profile?user=${encodeURIComponent(ghLogin)}`);
+      if (r.status !== 200) return;
+      const j = await r.json();
+      if (!j || !j.data) return;
+      appState = Object.assign(JSON.parse(JSON.stringify(defaultState)), j.data);
+      populateBuilderInputs();
+      if (publishStatus) publishStatus.textContent = 'Loaded your published profile.';
+    } catch {
+      /* ignore — keep whatever is in the builder */
+    }
+  }
+
+  async function publishProfile() {
+    if (!ghToken) {
+      startGhSignIn();
+      return;
+    }
+    if (publishBtnText) publishBtnText.textContent = 'Publishing…';
+    if (btnPublish) btnPublish.disabled = true;
+    if (publishStatus) publishStatus.textContent = '';
+    try {
+      const r = await ghPost('save', { token: ghToken, data: appState });
+      if (!r || r.error) {
+        if (r && r.error === 'auth') {
+          setGhToken('', '');
+          showToast('Your GitHub session expired. Please sign in again.', 'warning');
+        } else {
+          showToast('Publish failed. Please try again.', 'warning');
+        }
+        return;
+      }
+      if (publishStatus) publishStatus.textContent = `Live at ${shortLinkFor(r.login || ghLogin)}`;
+      updateShareUrl();
+      showToast('Published to your link!', 'check');
+    } catch {
+      showToast('Publish failed. Please try again.', 'warning');
+    } finally {
+      if (publishBtnText) publishBtnText.textContent = 'Publish to my link';
+      if (btnPublish) btnPublish.disabled = false;
+    }
+  }
+
+  function restoreGhSession() {
+    const token = localStorage.getItem('justalink_gh_token') || '';
+    if (!token) return;
+    ghToken = token;
+    ghLogin = localStorage.getItem('justalink_gh_login') || '';
+    renderGhAccount();
+    // Validate in the background; drop the session if the token was revoked.
+    ghApi(token, '/user')
+      .then((r) => {
+        if (r.status === 200 && r.body && r.body.login) {
+          if (r.body.login !== ghLogin) setGhToken(token, r.body.login);
+        } else {
+          setGhToken('', '');
+        }
+      })
+      .catch(() => {});
+  }
+
   function updateShareUrl() {
-    const encoded = encodeData(appState);
-    const baseUrl = window.location.origin + window.location.pathname;
-    const fullShareUrl = `${baseUrl}#data=${encoded}`;
-    
-    outputShareUrl.value = fullShareUrl;
-    btnOpenPreview.href = fullShareUrl;
+    if (ghLogin) {
+      // Signed in: the short ?username link is the canonical, shareable URL.
+      const shortUrl = shortLinkFor(ghLogin);
+      outputShareUrl.value = shortUrl;
+      if (shareHelp) {
+        shareHelp.textContent = 'Share your link on social media. Your profile is published to your GitHub account.';
+      }
+      if (btnCopyUrl) btnCopyUrl.classList.remove('opacity-50');
+      btnOpenPreview.classList.remove('opacity-50');
+      btnOpenPreview.href = shortUrl;
+    } else {
+      // Signed out: never generate a link — show the handle format and prompt the
+      // user to sign in and claim their username before sharing.
+      outputShareUrl.value = `${JUSTALINK_SITE}?username=`;
+      if (shareHelp) {
+        shareHelp.textContent = 'Sign in with GitHub and claim your username to unlock your short link.';
+      }
+      if (btnCopyUrl) btnCopyUrl.classList.add('opacity-50');
+      btnOpenPreview.classList.add('opacity-50');
+      btnOpenPreview.removeAttribute('href');
+    }
   }
 
   function populateBuilderInputs() {
@@ -2627,51 +2806,61 @@
     }
   });
 
-  let previousRouteWasHashData = false;
+  function renderNotFound(login) {
+    renderViewMode({
+      theme: 'slate',
+      name: 'Not claimed yet',
+      bio: `@${login} hasn't set up their JustALink page.`,
+      links: [
+        {
+          title: 'Claim your own link',
+          description: 'Create a zero-database link-in-bio in seconds',
+          url: JUSTALINK_SITE,
+        },
+      ],
+    });
+  }
+
+  async function showPublicProfile(login) {
+    // Show the view shell immediately, then resolve the profile via the proxy.
+    if (mainHeader) mainHeader.classList.add('hidden');
+    builderModeSec.classList.add('hidden');
+    viewModeSec.classList.remove('hidden');
+    const mobileNav = document.getElementById('mobile-bottom-nav');
+    if (mobileNav) mobileNav.classList.add('hidden');
+    document.title = `@${login} | JustALink`;
+    trackUmamiEvent('pageview', { url: '/justalink/view', title: `@${login} | JustALink` });
+
+    try {
+      const r = await fetch(`${JUSTALINK_PROXY}/profile?user=${encodeURIComponent(login)}`);
+      const j = r.status === 200 ? await r.json() : null;
+      if (j && j.data) {
+        renderViewMode(j.data);
+        document.title = `${j.data.name || '@' + login} | JustALink`;
+      } else {
+        renderNotFound(login);
+      }
+    } catch {
+      renderNotFound(login);
+    }
+  }
 
   // --- Router Logic ---
   function handleRoute() {
-    const hash = window.location.hash;
-
-    if (hash.startsWith('#data=')) {
-      const base64Str = hash.substring(6);
-      const decodedData = decodeData(base64Str);
-
-      if (decodedData) {
-        previousRouteWasHashData = true;
-        // Track pageview for /view (aggregate profile view - strictly no user payload data passed!)
-        trackUmamiEvent('pageview', { url: '/view', title: `${decodedData.name || 'Profile'} | JustALink` });
-        
-
-        const tag = decodedData.tag || 'v1.0';
-        // Show View Mode: Hide Header Banner & Mobile Bottom Nav completely
-        if (mainHeader) mainHeader.classList.add('hidden');
-        builderModeSec.classList.add('hidden');
-        viewModeSec.classList.remove('hidden');
-        const mobileNav = document.getElementById('mobile-bottom-nav');
-        if (mobileNav) mobileNav.classList.add('hidden');
-        renderViewMode(decodedData);
-        document.title = `${decodedData.name || 'Profile'} | JustALink`;
-        return;
-      } else {
-        trackUmamiEvent('corrupted_hash_arrival');
-        showToast('Invalid or corrupted link. Loading Builder Mode.', 'warning');
-        window.location.hash = '';
-      }
-    }
-
-    if (previousRouteWasHashData) {
-      trackUmamiEvent('hash_removal_traffic');
-      previousRouteWasHashData = false;
-    }
-
     const searchParams = new URLSearchParams(window.location.search);
     const trackingSearch = window.location.search;
     if (searchParams.get('ref') === 'footer') {
       searchParams.delete('ref');
       const newSearch = searchParams.toString();
-      const newUrl = window.location.pathname + (newSearch ? '?' + newSearch : '') + window.location.hash;
+      const newUrl = window.location.pathname + (newSearch ? '?' + newSearch : '');
       window.history.replaceState(null, '', newUrl);
+    }
+
+    // A claimed handle (?username=<login>) resolves straight to the public profile.
+    const publicUser = searchParams.get('username');
+    if (publicUser && /^[A-Za-z0-9-]{1,39}$/.test(publicUser)) {
+      showPublicProfile(publicUser);
+      return;
     }
 
     // Log Native Pageview for Homepage (url: '/' + search params for campaign/utm tracking on root builder page)
@@ -2704,15 +2893,14 @@
 
       const btnPreview = e.target.closest('#btn-open-preview');
       if (btnPreview) {
-        trackUmamiEvent('open_preview_link');
-        updateShareUrl();
-        if (!btnPreview.href || btnPreview.href === '#' || btnPreview.href.endsWith('#')) {
+        // Only the published ?username link can be launched — no hash links.
+        if (!ghLogin) {
           e.preventDefault();
-          const shareUrl = outputShareUrl.value;
-          if (shareUrl) {
-            window.open(shareUrl, '_blank');
-          }
+          showToast('Sign in with GitHub and claim your username first.', 'info');
+          return;
         }
+        updateShareUrl();
+        trackUmamiEvent('open_preview_link');
       }
 
       const btnClose = e.target.closest('#btn-close-restore-modal');
@@ -2859,6 +3047,31 @@
       if (supportDevModal && e.target === supportDevModal) {
         handleContinueSupportDev();
       }
+
+      // --- GitHub sign-in / publish ---
+      if (e.target.closest('#btn-gh-signin')) {
+        e.preventDefault();
+        startGhSignIn();
+        return;
+      }
+      if (e.target.closest('#btn-gh-signout')) {
+        e.preventDefault();
+        signOutGh();
+        return;
+      }
+      if (e.target.closest('#btn-close-gh-modal') || e.target.closest('#btn-cancel-gh-modal')) {
+        e.preventDefault();
+        closeGhModal();
+        return;
+      }
+      if (e.target.closest('#btn-publish')) {
+        e.preventDefault();
+        publishProfile();
+        return;
+      }
+      if (ghSigninModal && e.target === ghSigninModal) {
+        closeGhModal();
+      }
     });
 
     document.addEventListener('keydown', (e) => {
@@ -2886,6 +3099,9 @@
       const supportDevModal = document.getElementById('support-dev-modal');
       if (e.key === 'Escape' && supportDevModal && !supportDevModal.classList.contains('hidden')) {
         handleContinueSupportDev();
+      }
+      if (e.key === 'Escape' && ghSigninModal && !ghSigninModal.classList.contains('hidden')) {
+        closeGhModal();
       }
     });
 
@@ -3074,6 +3290,12 @@
     bindFastTap(btnCopyUrl, () => {
       const shareUrl = outputShareUrl.value;
       if (!shareUrl) return;
+
+      // The raw payload link is deliberately hidden until a username is claimed.
+      if (!ghLogin) {
+        showToast('Sign in with GitHub and claim your username first.', 'info');
+        return;
+      }
 
       const isRestored = sessionStorage.getItem('justalink_is_restored') === 'true';
       trackUmamiEvent('copy_link', { profile_type: isRestored ? 'restored' : 'new' });
@@ -3659,8 +3881,6 @@
     openAutoCheckFailedModal,
     closeAutoCheckFailedModal,
   };
-  window.encodeData = encodeData;
-  window.decodeData = decodeData;
   window.validateGitHubUsername = validateGitHubUsername;
   window.checkIfUserStarred = checkIfUserStarred;
   window.checkIfUserFollows = checkIfUserFollows;
@@ -3705,6 +3925,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyBuilderTheme(builderTheme, false);
     initSystemThemeListener();
+    restoreGhSession();
+    updateShareUrl();
     initEvents();
     handleRoute();
     performAutoCheckOnPageLoad();

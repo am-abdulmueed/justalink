@@ -17,11 +17,20 @@ const ORIGINS = (
   .map((s) => s.trim())
   .filter(Boolean);
 
+// A request origin is allowed when it is whitelisted, is the "null" origin
+// (pages opened via file://), or is any localhost/127.0.0.1 dev server.
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (ORIGINS.includes(origin)) return true;
+  if (origin === "null") return true;
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
 // Applies CORS headers and short-circuits OPTIONS requests.
 // Returns true when the request has been fully handled.
 export function cors(req, res, methods = "POST, OPTIONS") {
   const origin = req.headers.origin;
-  if (origin && ORIGINS.includes(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
+  if (isAllowedOrigin(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", methods);
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
