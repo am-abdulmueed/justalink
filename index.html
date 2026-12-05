@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=Inter:wght@400;500;600;700;800&family=Martel+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
-  <link rel="stylesheet" href="styles.css?v=2.0.0" />
+  <link rel="stylesheet" href="styles.css?v=2.0.1" />
 
   <!-- Umami Analytics (Proxied via Cloudflare Worker for Ad-Block Resistance) -->
   <script 
@@ -44,33 +44,33 @@
             profile: ['Inter', 'sans-serif'],
           },
           colors: {
-            /* Brand accent palette → warm amber/coral */
+            /* Brand accent palette → Material 3 primary (mauve, seed #8a4a64) */
             brand: {
-              50:  'hsl(25, 60%, 97%)',
-              100: 'hsl(25, 55%, 92%)',
-              200: 'hsl(25, 50%, 82%)',
-              300: 'hsl(25, 55%, 72%)',
-              400: 'hsl(25, 70%, 65%)',
-              500: 'hsl(25, 75%, 58%)',
-              600: 'hsl(25, 70%, 48%)',
-              700: 'hsl(25, 65%, 38%)',
-              800: 'hsl(25, 55%, 28%)',
-              900: 'hsl(25, 50%, 18%)',
-              950: 'hsl(25, 45%, 10%)',
+              50:  '#fff8f8',
+              100: '#ffd8e4',
+              200: '#ffb0c9',
+              300: '#e08aa5',
+              400: '#c4708c',
+              500: '#8a4a64',
+              600: '#7a3f57',
+              700: '#63334a',
+              800: '#4b2738',
+              900: '#3b071f',
+              950: '#2a0516',
             },
-            /* Warm zinc replacement for builder surfaces */
+            /* Warm M3 neutral replacement for builder surfaces */
             zinc: {
-              50:  'hsl(30, 25%, 97%)',
-              100: 'hsl(30, 18%, 94%)',
-              200: 'hsl(25, 14%, 88%)',
-              300: 'hsl(25, 12%, 78%)',
-              400: 'hsl(20, 8%, 55%)',
-              500: 'hsl(20, 6%, 40%)',
-              600: 'hsl(20, 5%, 30%)',
-              700: 'hsl(20, 5%, 20%)',
-              800: 'hsl(20, 5%, 14%)',
-              900: 'hsl(20, 6%, 8%)',
-              950: 'hsl(20, 7%, 5%)',
+              50:  '#fdf1f4',
+              100: '#f1e5e8',
+              200: '#e5d7db',
+              300: '#d7c1c7',
+              400: '#b3a1a6',
+              500: '#8f7d82',
+              600: '#6f5d62',
+              700: '#524348',
+              800: '#3d3236',
+              900: '#2a2124',
+              950: '#1a1113',
             },
           },
         },
@@ -78,32 +78,36 @@
     }
   </script>
 </head>
-<body class="builder-light font-sans min-h-screen flex flex-col antialiased">
+<body class="builder-light min-h-screen flex flex-col antialiased">
 
-  <!-- Header / Navigation Bar (Homepage Builder Header) -->
-  <header id="main-header" class="border-b px-4 py-3 transition-colors">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-0">
-      <a href="#" id="brand-logo" class="flex items-center gap-2 font-extrabold text-xl tracking-tight hover:opacity-90">
-        <img src="assets/favicon.svg" alt="JustALink Logo" id="brand-badge" class="w-7 h-7 rounded-lg" />
-        <span>JustALink</span>
+  <!-- Animated Material 3 backdrop -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="bd bd-a"></span>
+    <span class="bd bd-b"></span>
+  </div>
+
+  <!-- Header / Navigation Bar (M3Readme-style topbar) -->
+  <header id="main-header" class="topbar">
+    <a href="#" id="brand-logo" class="logo" aria-label="JustALink home">
+      <span class="logo-mark"><img src="assets/favicon.svg" alt="JustALink Logo" id="brand-badge" /></span>
+      <span class="logo-text">JustALink</span>
+    </a>
+    <div class="actions">
+      <!-- Restore Button -->
+      <button id="btn-restore-url" type="button" data-umami-event="restore_data" class="btn outlined" aria-label="Restore profile from URL">
+        <span class="material-symbols-rounded">history</span>
+        <span class="btn-label">Restore</span>
+      </button>
+      <!-- GitHub Source Link -->
+      <a href="https://github.com/am-abdulmueed/justalink" target="_blank" rel="noopener noreferrer" class="btn outlined" aria-label="See source code on GitHub">
+        <span class="material-symbols-rounded">code</span>
+        <span class="btn-label">See source</span>
       </a>
-      <div class="flex flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-3 w-full sm:w-auto overflow-x-auto shrink-0 py-0.5">
-        <!-- Restore Button -->
-        <button id="btn-restore-url" type="button" data-umami-event="restore_data" class="builder-muted-btn text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-1.5 rounded-full border transition-colors flex items-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap" aria-label="Restore profile from URL">
-          <span class="material-symbols-rounded text-sm">history</span>
-          <span>Restore</span>
-        </button>
-        <!-- GitHub Source Link -->
-        <a href="https://github.com/am-abdulmueed/justalink" target="_blank" rel="noopener noreferrer" class="builder-muted-btn text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-1.5 rounded-full border transition-colors flex items-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap" aria-label="See source code on GitHub">
-          <span class="material-symbols-rounded text-sm">code</span>
-          <span>See source</span>
-        </a>
-        <!-- Light / Dark Mode Toggle Button -->
-        <button id="theme-toggle-btn" type="button" class="builder-muted-btn text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-1.5 rounded-full border transition-colors flex items-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 whitespace-nowrap" aria-label="Toggle Theme Mode">
-          <span id="theme-toggle-icon" class="flex items-center"><span class="material-symbols-rounded text-sm">contrast</span></span>
-          <span id="theme-toggle-text">Dark Mode</span>
-        </button>
-      </div>
+      <!-- Light / Dark Mode Toggle Button -->
+      <button id="theme-toggle-btn" type="button" class="btn outlined" aria-label="Toggle Theme Mode">
+        <span id="theme-toggle-icon" class="flex items-center"><span class="material-symbols-rounded">contrast</span></span>
+        <span id="theme-toggle-text" class="btn-label">Dark Mode</span>
+      </button>
     </div>
   </header>
 
@@ -118,7 +122,7 @@
             <span>Create Your Link-in-Bio</span>
           </h1>
           <p class="builder-subtext text-sm mt-1">
-            Everything is stored inside your shareable link. No signups, no databases.
+            Design your card, claim a clean username link, and share it anywhere.
           </p>
         </div>
         <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono font-semibold shrink-0 markdown-badge">
@@ -434,7 +438,7 @@
         </div>
 
         <!-- Right Column: Card Preview -->
-        <div id="builder-preview-col" class="lg:col-span-5 lg:sticky lg:top-6 hidden sm:block">
+        <div id="builder-preview-col" class="lg:col-span-5 lg:sticky lg:top-24 hidden sm:block">
           <div class="builder-card border rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-zinc-700/40">
               <span class="text-xs font-semibold builder-subtext uppercase tracking-wider flex items-center gap-1.5">
@@ -491,16 +495,34 @@
 
               <!-- Permanent Footer Watermark -->
               <div id="watermark" class="mt-8 pt-4 border-t border-[inherit] text-center watermark-footer">
-                <a 
-                  id="watermark-link"
-                  href="https://am-abdulmueed.github.io/justalink/?utm_source=footer" 
+                <span id="watermark-default" class="text-xs font-semibold tracking-wider">
+                  <span class="opacity-60">Built with</span>
+                  <a
+                    id="watermark-link"
+                    href="https://am-abdulmueed.me/justalink/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline transition-opacity cursor-pointer"
+                    title="Create your own zero-database link-in-bio page"
+                  >JustALink</a>
+                  <span class="opacity-60">BY</span>
+                  <a
+                    id="watermark-author-link"
+                    href="https://am-abdulmueed.me"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline transition-opacity cursor-pointer"
+                    title="Abdul Mueed"
+                  >Abdul Mueed</a>
+                </span>
+                <a
+                  id="watermark-custom"
+                  href="https://am-abdulmueed.me/justalink/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-block text-xs font-semibold tracking-wider opacity-60 hover:opacity-80 transition-opacity underline"
+                  class="hidden text-xs font-semibold tracking-wider underline transition-opacity cursor-pointer"
                   title="Create your own zero-database link-in-bio page"
-                >
-                  Built with <span class="underline">JustALink</span>
-                </a>
+                ></a>
               </div>
 
             </div>
@@ -509,14 +531,18 @@
 
       </div>
 
-      <!-- Builder Page Footer -->
-      <footer class="builder-footer mt-12 pt-6 border-t text-center space-y-1.5">
-        <p class="text-sm font-semibold builder-subtext flex items-center justify-center gap-1.5">
-          Made with <span class="text-red-500">❤</span> by <a href="https://github.com/am-abdulmueed" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80 transition-opacity">Abdul Mueed</a>
-        </p>
-        <p class="text-xs builder-subtext opacity-80 font-mono">
-          © 2026 am-abdulmueed
-        </p>
+      <!-- Builder Page Footer (M3Readme ".author" style) -->
+      <footer class="builder-footer">
+        <img class="author-avatar" src="https://avatars.githubusercontent.com/u/218471065?v=4" alt="Abdul Mueed" draggable="false" />
+        <span class="author-text">
+          Made with <span class="text-brand-500">&#10084;</span> by
+          <a href="https://github.com/am-abdulmueed" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:opacity-80 transition-opacity">Abdul Mueed</a>
+          <span class="block text-xs opacity-70 font-mono">© 2026 am-abdulmueed</span>
+        </span>
+        <a class="btn tonal" href="https://github.com/am-abdulmueed/justalink" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-rounded">star</span>
+          <span class="btn-label">Star</span>
+        </a>
       </footer>
     </section>
 
@@ -567,16 +593,34 @@
 
         <!-- Permanent Watermark Footer -->
         <footer id="view-watermark" class="mt-10 pt-5 border-t border-[inherit] text-center watermark-footer">
-          <a 
-            id="view-watermark-link"
-            href="https://am-abdulmueed.github.io/justalink/?utm_source=footer" 
+          <span id="view-watermark-default" class="text-xs font-semibold tracking-wider">
+            <span class="opacity-60">Built with</span>
+            <a
+              id="view-watermark-link"
+              href="https://am-abdulmueed.me/justalink/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline transition-opacity cursor-pointer"
+              title="Create your own zero-database link-in-bio page"
+            >JustALink</a>
+            <span class="opacity-60">BY</span>
+            <a
+              id="view-watermark-author-link"
+              href="https://am-abdulmueed.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline transition-opacity cursor-pointer"
+              title="Abdul Mueed"
+            >Abdul Mueed</a>
+          </span>
+          <a
+            id="view-watermark-custom"
+            href="https://am-abdulmueed.me/justalink/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-block text-xs font-semibold tracking-wider opacity-60 hover:opacity-80 transition-opacity underline"
+            class="hidden text-xs font-semibold tracking-wider underline transition-opacity cursor-pointer"
             title="Create your own zero-database link-in-bio page"
-          >
-            Built with <span class="underline">JustALink</span>
-          </a>
+          ></a>
         </footer>
 
       </div>
@@ -940,7 +984,7 @@
 
           <!-- 3. Follow on X -->
           <a 
-            href="https://x.com/techironic11" 
+            href="https://x.com/am-abdulmueed" 
             target="_blank" 
             rel="noopener noreferrer" 
             class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 font-bold text-xs px-3 py-2.5 rounded flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
@@ -954,7 +998,7 @@
 
           <!-- 4. Join Telegram Channel -->
           <a 
-            href="https://t.me/theironiccircle" 
+            href="https://t.me/s/pluginstreamofficial" 
             target="_blank" 
             rel="noopener noreferrer" 
             class="bg-[#24A1DE] hover:bg-[#2092cb] text-white font-bold text-xs px-3 py-2.5 rounded flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
@@ -1035,12 +1079,12 @@
     </button>
   </nav>
 
-  <!-- Notification Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-20 sm:bottom-6 right-5 bg-zinc-900 text-white border border-zinc-700 px-4 py-3 rounded-full text-xs font-semibold translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+  <!-- Notification Toast (Material 3 — centered, inverse surface) -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 text-white border border-zinc-700 px-4 py-3 rounded-full text-xs font-semibold translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
     <span id="toast-icon" class="flex items-center"><span class="material-symbols-rounded text-brand-400 text-base">info</span></span>
     <span id="toast-message">Message standard text</span>
   </div>
 
-  <script src="app.js?v=2.0.0"></script>
+  <script src="app.js?v=2.0.1"></script>
 </body>
 </html>

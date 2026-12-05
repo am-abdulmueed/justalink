@@ -219,6 +219,10 @@
   const previewMessage = document.getElementById('preview-message');
   const previewLinksList = document.getElementById('preview-links-list');
   const watermarkLink = document.getElementById('watermark-link');
+  const watermarkAuthorLink = document.getElementById('watermark-author-link');
+  const watermarkDefault = document.getElementById('watermark-default');
+  const watermarkCustomLink = document.getElementById('watermark-custom');
+  const watermarkFooter = document.getElementById('watermark');
 
   // View mode elements
   const viewCardContainer = document.getElementById('view-card-container');
@@ -234,6 +238,10 @@
   const viewMessage = document.getElementById('view-message');
   const viewLinksList = document.getElementById('view-links-list');
   const viewWatermarkLink = document.getElementById('view-watermark-link');
+  const viewWatermarkAuthorLink = document.getElementById('view-watermark-author-link');
+  const viewWatermarkDefault = document.getElementById('view-watermark-default');
+  const viewWatermarkCustomLink = document.getElementById('view-watermark-custom');
+  const viewWatermarkFooter = document.getElementById('view-watermark');
 
   // GitHub account elements (claim & lock the ?username link)
   const ghSignedOut = document.getElementById('gh-signed-out');
@@ -2199,41 +2207,67 @@
     const activeCustomFooter = isSubcardUnlocked ? (appState.customFooter || '') : '';
 
     const isFooterLinkDisabled = activeDisableFooterLink || activeDisableFooter;
-    if (isFooterLinkDisabled) {
-      watermarkLink.removeAttribute('href');
-      watermarkLink.removeAttribute('target');
-      watermarkLink.removeAttribute('rel');
-      watermarkLink.removeAttribute('title');
-      watermarkLink.classList.add('cursor-default', 'no-underline');
-      watermarkLink.classList.remove('cursor-pointer', 'underline');
-      watermarkLink.onclick = (e) => { e.preventDefault(); };
-    } else {
-      const activeFooterUrl = isSubcard2Unlocked ? (appState.footerUrl || '') : '';
-      const customUrl = (activeFooterUrl && activeFooterUrl.trim()) ? sanitizeUrl(activeFooterUrl) : null;
-      watermarkLink.href = customUrl || 'https://am-abdulmueed.github.io/justalink/?utm_source=footer';
-      watermarkLink.target = '_blank';
-      watermarkLink.rel = 'noopener noreferrer';
-      watermarkLink.setAttribute('title', customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page');
-      watermarkLink.classList.remove('cursor-default', 'no-underline');
-      watermarkLink.classList.add('cursor-pointer', 'underline');
-      watermarkLink.onclick = null;
+    const activeFooterUrl = isSubcard2Unlocked ? (appState.footerUrl || '') : '';
+    const customUrl = (activeFooterUrl && activeFooterUrl.trim()) ? sanitizeUrl(activeFooterUrl) : null;
+    const footerHref = customUrl || 'https://am-abdulmueed.me/justalink/';
+    const footerTitle = customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page';
+
+    // "JustALink" + custom-text links share the same target; the author credit always points home.
+    [watermarkLink, watermarkCustomLink].forEach((el) => {
+      if (!el) return;
+      if (isFooterLinkDisabled) {
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.removeAttribute('title');
+        el.classList.add('cursor-default', 'no-underline');
+        el.classList.remove('cursor-pointer', 'underline');
+        el.onclick = (e) => { e.preventDefault(); };
+      } else {
+        el.href = footerHref;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.setAttribute('title', footerTitle);
+        el.classList.remove('cursor-default', 'no-underline');
+        el.classList.add('cursor-pointer', 'underline');
+        el.onclick = null;
+      }
+    });
+
+    if (watermarkAuthorLink) {
+      if (isFooterLinkDisabled) {
+        watermarkAuthorLink.removeAttribute('href');
+        watermarkAuthorLink.removeAttribute('target');
+        watermarkAuthorLink.removeAttribute('rel');
+        watermarkAuthorLink.classList.add('cursor-default', 'no-underline');
+        watermarkAuthorLink.classList.remove('cursor-pointer', 'underline');
+        watermarkAuthorLink.onclick = (e) => { e.preventDefault(); };
+      } else {
+        watermarkAuthorLink.href = 'https://am-abdulmueed.me';
+        watermarkAuthorLink.target = '_blank';
+        watermarkAuthorLink.rel = 'noopener noreferrer';
+        watermarkAuthorLink.classList.remove('cursor-default', 'no-underline');
+        watermarkAuthorLink.classList.add('cursor-pointer', 'underline');
+        watermarkAuthorLink.onclick = null;
+      }
     }
 
-    if (watermarkLink.parentElement) {
-      if (activeDisableFooter) {
-        watermarkLink.parentElement.classList.add('hidden');
-      } else {
-        watermarkLink.parentElement.classList.remove('hidden');
-      }
+    if (watermarkFooter) {
+      watermarkFooter.classList.toggle('hidden', activeDisableFooter);
     }
+
     if (activeCustomFooter && activeCustomFooter.trim()) {
-      watermarkLink.innerHTML = parseMarkdown(activeCustomFooter.trim(), false);
-    } else {
-      if (isFooterLinkDisabled) {
-        watermarkLink.innerHTML = 'Built with JustALink';
-      } else {
-        watermarkLink.innerHTML = 'Built with <span class="underline">JustALink</span>';
+      if (watermarkDefault) watermarkDefault.classList.add('hidden');
+      if (watermarkCustomLink) {
+        watermarkCustomLink.classList.remove('hidden');
+        watermarkCustomLink.innerHTML = parseMarkdown(activeCustomFooter.trim(), false);
       }
+    } else {
+      if (watermarkCustomLink) {
+        watermarkCustomLink.classList.add('hidden');
+        watermarkCustomLink.innerHTML = '';
+      }
+      if (watermarkDefault) watermarkDefault.classList.remove('hidden');
     }
   }
 
@@ -2604,40 +2638,66 @@
 
     // Watermark
     const isFooterLinkDisabled = !!(data.disableFooterLink || data.footerLinkDisabled || data.disableFooter || data.footerDisabled || (data.enableFooterLink !== undefined && !data.enableFooterLink));
-    if (isFooterLinkDisabled) {
-      viewWatermarkLink.removeAttribute('href');
-      viewWatermarkLink.removeAttribute('target');
-      viewWatermarkLink.removeAttribute('rel');
-      viewWatermarkLink.removeAttribute('title');
-      viewWatermarkLink.classList.add('cursor-default', 'no-underline');
-      viewWatermarkLink.classList.remove('cursor-pointer', 'underline');
-      viewWatermarkLink.onclick = (e) => { e.preventDefault(); };
-    } else {
-      const customUrl = (data.footerUrl && String(data.footerUrl).trim()) ? sanitizeUrl(data.footerUrl) : null;
-      viewWatermarkLink.href = customUrl || 'https://am-abdulmueed.github.io/justalink/?utm_source=footer';
-      viewWatermarkLink.target = '_blank';
-      viewWatermarkLink.rel = 'noopener noreferrer';
-      viewWatermarkLink.setAttribute('title', customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page');
-      viewWatermarkLink.classList.remove('cursor-default', 'no-underline');
-      viewWatermarkLink.classList.add('cursor-pointer', 'underline');
-      viewWatermarkLink.onclick = null;
+    const customUrl = (data.footerUrl && String(data.footerUrl).trim()) ? sanitizeUrl(data.footerUrl) : null;
+    const footerHref = customUrl || 'https://am-abdulmueed.me/justalink/';
+    const footerTitle = customUrl ? 'Visit footer URL' : 'Create your own zero-database link-in-bio page';
+
+    // "JustALink" + custom-text links share the same target; the author credit always points home.
+    [viewWatermarkLink, viewWatermarkCustomLink].forEach((el) => {
+      if (!el) return;
+      if (isFooterLinkDisabled) {
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.removeAttribute('title');
+        el.classList.add('cursor-default', 'no-underline');
+        el.classList.remove('cursor-pointer', 'underline');
+        el.onclick = (e) => { e.preventDefault(); };
+      } else {
+        el.href = footerHref;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.setAttribute('title', footerTitle);
+        el.classList.remove('cursor-default', 'no-underline');
+        el.classList.add('cursor-pointer', 'underline');
+        el.onclick = null;
+      }
+    });
+
+    if (viewWatermarkAuthorLink) {
+      if (isFooterLinkDisabled) {
+        viewWatermarkAuthorLink.removeAttribute('href');
+        viewWatermarkAuthorLink.removeAttribute('target');
+        viewWatermarkAuthorLink.removeAttribute('rel');
+        viewWatermarkAuthorLink.classList.add('cursor-default', 'no-underline');
+        viewWatermarkAuthorLink.classList.remove('cursor-pointer', 'underline');
+        viewWatermarkAuthorLink.onclick = (e) => { e.preventDefault(); };
+      } else {
+        viewWatermarkAuthorLink.href = 'https://am-abdulmueed.me';
+        viewWatermarkAuthorLink.target = '_blank';
+        viewWatermarkAuthorLink.rel = 'noopener noreferrer';
+        viewWatermarkAuthorLink.classList.remove('cursor-default', 'no-underline');
+        viewWatermarkAuthorLink.classList.add('cursor-pointer', 'underline');
+        viewWatermarkAuthorLink.onclick = null;
+      }
     }
 
-    if (viewWatermarkLink.parentElement) {
-      if (data.disableFooter || data.footerDisabled) {
-        viewWatermarkLink.parentElement.classList.add('hidden');
-      } else {
-        viewWatermarkLink.parentElement.classList.remove('hidden');
-      }
+    if (viewWatermarkFooter) {
+      viewWatermarkFooter.classList.toggle('hidden', !!(data.disableFooter || data.footerDisabled));
     }
+
     if (data.customFooter && data.customFooter.trim()) {
-      viewWatermarkLink.innerHTML = parseMarkdown(data.customFooter.trim(), false);
-    } else {
-      if (isFooterLinkDisabled) {
-        viewWatermarkLink.innerHTML = 'Built with JustALink';
-      } else {
-        viewWatermarkLink.innerHTML = 'Built with <span class="underline">JustALink</span>';
+      if (viewWatermarkDefault) viewWatermarkDefault.classList.add('hidden');
+      if (viewWatermarkCustomLink) {
+        viewWatermarkCustomLink.classList.remove('hidden');
+        viewWatermarkCustomLink.innerHTML = parseMarkdown(data.customFooter.trim(), false);
       }
+    } else {
+      if (viewWatermarkCustomLink) {
+        viewWatermarkCustomLink.classList.add('hidden');
+        viewWatermarkCustomLink.innerHTML = '';
+      }
+      if (viewWatermarkDefault) viewWatermarkDefault.classList.remove('hidden');
     }
   }
 
