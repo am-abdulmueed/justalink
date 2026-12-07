@@ -19,6 +19,8 @@ JustALink is a serverless "Link-in-bio". Build your profile, sign in with GitHub
 * **One-click publish:** Your profile is saved to a public GitHub Gist owned by you and served at your short link.
 * **Lightweight & Fast:** Pure client-side execution with zero framework bloat.
 * **Professionalism:** Creates pages which can be used for professional purposes too
+* **Installable & Offline (PWA):** Install JustALink to your home screen or desktop. A web app manifest plus a service worker cache the app shell, so the builder opens instantly — even without a connection.
+* **SEO & Accessibility:** Structured data (JSON-LD), Open Graph / Twitter cards and a canonical URL, plus a keyboard-friendly, screen-reader-friendly UI with a "skip to content" link.
 
 ---
 ## How it works
@@ -56,6 +58,7 @@ If you have encounter any bug or have any suggestions that could make this proje
 * **Frontend Core:** HTML5, Vanilla JavaScript (ES6+)
 * **Styling:** CSS3, Tailwind CSS (via CDN - solid color utilities only)
 * **Architecture:** Client-side Single Page Application (SPA)
+* **PWA:** Web app manifest + service worker (installable, offline app shell)
 * **Data & Storage:** Zero-Database / Serverless (Profile persisted as JSON in the owner's public GitHub Gist)
 * **Auth:** GitHub OAuth Device Flow (`gist` scope) for claiming your short link
 * **Persistence:** One public GitHub Gist (`justalink.json`) per signed-in user

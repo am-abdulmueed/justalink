@@ -6,12 +6,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JustALink - The URL is all</title>
   <meta name="description" content="Create elegant, link-in-bio pages and share them with a clean username link." />
+
+  <!-- SEO -->
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://am-abdulmueed.github.io/justalink/" />
+  <meta name="theme-color" content="#8a4a64" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#2a0516" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JustALink" />
+  <meta property="og:title" content="JustALink - The URL is all" />
+  <meta property="og:description" content="Create elegant, link-in-bio pages and share them with a clean username link." />
+  <meta property="og:url" content="https://am-abdulmueed.github.io/justalink/" />
+  <meta property="og:image" content="https://am-abdulmueed.github.io/justalink/assets/screenshot1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JustALink - The URL is all" />
+  <meta name="twitter:description" content="Create elegant, link-in-bio pages and share them with a clean username link." />
+  <meta name="twitter:image" content="https://am-abdulmueed.github.io/justalink/assets/screenshot1.jpg" />
+
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   
-  <!-- Favicon -->
+  <!-- Favicon & PWA -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="application-name" content="JustALink" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="JustALink" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JustALink",
+    "alternateName": "JustALink - The URL is all",
+    "url": "https://am-abdulmueed.github.io/justalink/",
+    "description": "Create elegant, link-in-bio pages and share them with a clean username link.",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Abdul Mueed", "url": "https://github.com/am-abdulmueed" }
+  }
+  </script>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -79,6 +119,8 @@
   </script>
 </head>
 <body class="builder-light min-h-screen flex flex-col antialiased">
+
+  <a class="skip-link" href="#builder-mode">Skip to content</a>
 
   <!-- Animated Material 3 backdrop -->
   <div class="backdrop" aria-hidden="true">
@@ -1037,7 +1079,10 @@
         <p class="text-sm builder-subtext">
           1. Copy this code and enter it on GitHub to authorize JustALink:
         </p>
-        <div class="gh-code-box"><span id="gh-user-code">--------</span></div>
+        <button type="button" id="gh-code-copy" class="gh-code-box" title="Copy code" aria-label="Copy code">
+          <span id="gh-user-code">--------</span>
+          <span class="material-symbols-rounded gh-code-icon" aria-hidden="true">content_copy</span>
+        </button>
         <a id="gh-verify-link" href="https://github.com/login/device" target="_blank" rel="noopener noreferrer" class="gh-verify-btn">
           <span>Open GitHub &amp; enter code</span>
           <span class="material-symbols-rounded text-sm">open_in_new</span>
@@ -1080,11 +1125,17 @@
   </nav>
 
   <!-- Notification Toast (Material 3 — centered, inverse surface) -->
-  <div id="toast" class="pointer-events-none fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 text-white border border-zinc-700 px-4 py-3 rounded-full text-xs font-semibold translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 text-white border border-zinc-700 px-4 py-3 rounded-full text-xs font-semibold translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
     <span id="toast-icon" class="flex items-center"><span class="material-symbols-rounded text-brand-400 text-base">info</span></span>
     <span id="toast-message">Message standard text</span>
   </div>
 
   <script src="app.js?v=2.0.1"></script>
+  <script>
+    // Register the service worker for installable, offline-capable use.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

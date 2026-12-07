@@ -2345,6 +2345,39 @@
     }
   }
 
+  function copyGhUserCode() {
+    const code = (ghUserCode && ghUserCode.textContent || '').trim();
+    if (!code || code === '--------') {
+      showToast('The code is not ready yet.', 'info');
+      return;
+    }
+    const done = () => showToast('Code copied to clipboard!', 'check');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyCode(code, done));
+    } else {
+      fallbackCopyCode(code, done);
+    }
+  }
+
+  function fallbackCopyCode(code, done) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, code.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) done();
+      else showToast('Select the code and copy it manually.', 'info');
+    } catch {
+      showToast('Select the code and copy it manually.', 'info');
+    }
+  }
+
   function ghModalFail(message) {
     if (ghModalStatus) ghModalStatus.classList.add('hidden');
     if (ghModalError) {
@@ -3117,6 +3150,11 @@
       if (e.target.closest('#btn-gh-signout')) {
         e.preventDefault();
         signOutGh();
+        return;
+      }
+      if (e.target.closest('#gh-code-copy')) {
+        e.preventDefault();
+        copyGhUserCode();
         return;
       }
       if (e.target.closest('#btn-close-gh-modal') || e.target.closest('#btn-cancel-gh-modal')) {
